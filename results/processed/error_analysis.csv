@@ -1,0 +1,61 @@
+method,question_id,category,error_type,question,gold_answer,predicted,answer_correct,citation_correct
+raw_text,q054,aggregation,gold_table_not_retrieved,What is the average customer rating across the Keyboards listed by Quantum Bazaar?,4.14,,False,False
+raw_text,q060,aggregation,gold_table_not_retrieved,What is the average customer rating across the Keyboards listed by Pixelware Supply?,4.38,,False,False
+raw_text,q062,mixed,gold_table_not_retrieved,What is the price in USD of the Orbit Mini sold by the vendor headquartered in Karlow?,255,,False,False
+raw_text,q063,mixed,gold_table_not_retrieved,What is the price in USD of the Zenith Pro sold by the vendor headquartered in Selvane?,1985,,False,False
+raw_text,q064,mixed,gold_table_not_retrieved,What is the price in USD of the Orbit Mini sold by the vendor headquartered in Selvane?,890,,False,False
+raw_text,q065,mixed,gold_table_not_retrieved,What is the price in USD of the SilentKeys Pro sold by the vendor headquartered in Tredmont?,90,,False,False
+raw_text,q066,mixed,gold_table_not_retrieved,What is the price in USD of the Falcon X2 sold by the vendor headquartered in Tredmont?,1445,,False,False
+raw_text,q067,mixed,gold_table_not_retrieved,What is the price in USD of the KeyForge Full sold by the vendor headquartered in Ulvira?,120,,False,False
+raw_text,q068,mixed,gold_table_not_retrieved,What is the price in USD of the Aurora 14 sold by the vendor headquartered in Ulvira?,970,,False,False
+raw_text,q070,mixed,gold_table_not_retrieved,"In the network led by Dr. Nusrat Karim, how many sessions were held for Dermatology?",1293,,False,False
+raw_text,q072,mixed,gold_table_not_retrieved,"In the network led by Dr. Tanvir Alam, how many sessions were held for Dermatology?",4014,,False,False
+row_serial,q054,aggregation,partial_row_coverage,What is the average customer rating across the Keyboards listed by Quantum Bazaar?,4.14,3.98,False,True
+row_serial,q057,aggregation,partial_row_coverage,What is the average customer rating across the Monitors listed by NovaTech Traders?,4.04,4.08,False,True
+row_serial,q060,aggregation,partial_row_coverage,What is the average customer rating across the Keyboards listed by Pixelware Supply?,4.38,4.47,False,True
+row_serial,q072,mixed,gold_table_not_retrieved,"In the network led by Dr. Tanvir Alam, how many sessions were held for Dermatology?",4014,,False,False
+row_serial,q078,multi_table,partial_row_coverage,Which product category sold by Orion Gadget House has the higher average rating: Laptops or Tablets?,Laptops,Tablets,False,True
+row_serial,q084,multi_table,gold_table_not_retrieved,"Within Greenfield Health Network, is the highest clinic occupancy percentage greater than ten times the highest service satisfaction score?",yes,,False,False
+row_serial,q086,multi_table,gold_table_not_retrieved,"Within Harborview Care Group, is the highest clinic occupancy percentage greater than ten times the highest service satisfaction score?",yes,,False,False
+row_serial,q088,multi_table,partial_row_coverage,"Considering both catalog tables of NovaTech Traders, which category contains the single most expensive product: Monitors or Tablets?",Tablets,Monitors,False,True
+markdown,q054,aggregation,gold_table_not_retrieved,What is the average customer rating across the Keyboards listed by Quantum Bazaar?,4.14,,False,False
+markdown,q060,aggregation,gold_table_not_retrieved,What is the average customer rating across the Keyboards listed by Pixelware Supply?,4.38,,False,False
+markdown,q062,mixed,gold_table_not_retrieved,What is the price in USD of the Orbit Mini sold by the vendor headquartered in Karlow?,255,,False,False
+markdown,q063,mixed,gold_table_not_retrieved,What is the price in USD of the Zenith Pro sold by the vendor headquartered in Selvane?,1985,,False,False
+markdown,q064,mixed,gold_table_not_retrieved,What is the price in USD of the Orbit Mini sold by the vendor headquartered in Selvane?,890,,False,False
+markdown,q065,mixed,gold_table_not_retrieved,What is the price in USD of the SilentKeys Pro sold by the vendor headquartered in Tredmont?,90,,False,False
+markdown,q066,mixed,gold_table_not_retrieved,What is the price in USD of the Falcon X2 sold by the vendor headquartered in Tredmont?,1445,,False,False
+markdown,q067,mixed,gold_table_not_retrieved,What is the price in USD of the KeyForge Full sold by the vendor headquartered in Ulvira?,120,,False,False
+markdown,q068,mixed,gold_table_not_retrieved,What is the price in USD of the Aurora 14 sold by the vendor headquartered in Ulvira?,970,,False,False
+markdown,q070,mixed,gold_table_not_retrieved,"In the network led by Dr. Nusrat Karim, how many sessions were held for Dermatology?",1293,,False,False
+markdown,q072,mixed,gold_table_not_retrieved,"In the network led by Dr. Tanvir Alam, how many sessions were held for Dermatology?",4014,,False,False
+nl_summary,q016,single_cell,summary_information_loss,What is the installed capacity in megawatts of Geothermal in Azuria?,3500,,False,False
+nl_summary,q017,single_cell,summary_information_loss,What is the price in USD of the KeyForge TKL at Quantum Bazaar?,70,,False,False
+nl_summary,q018,single_cell,summary_information_loss,What is the installed capacity in megawatts of Geothermal in Cindral?,2390,,False,False
+nl_summary,q019,single_cell,summary_information_loss,How many patients were treated at Riverside Clinic of Harborview Care Group?,5589,,False,False
+nl_summary,q022,single_cell,summary_information_loss,What is the price in USD of the Aurora 15 at Quantum Bazaar?,1880,,False,False
+nl_summary,q023,single_cell,summary_information_loss,What is the price in USD of the Orbit Mini at NovaTech Traders?,255,,False,False
+nl_summary,q026,single_cell,summary_information_loss,What is the installed capacity in megawatts of Biomass in Borveth?,2890,,False,False
+nl_summary,q029,single_cell,summary_information_loss,What is the price in USD of the Slate S8 at Orion Gadget House?,760,,False,False
+nl_summary,q030,single_cell,summary_information_loss,What is the price in USD of the Falcon X1 at Pixelware Supply?,1215,,False,False
+nl_summary,q031,row_comparison,summary_information_loss,"Among the Keyboards sold by Pixelware Supply priced below 90 USD, which has the highest rating?",KeyForge Full,,False,False
+nl_summary,q033,row_comparison,summary_information_loss,"Among the Keyboards sold by Quantum Bazaar priced below 115 USD, which has the highest rating?",KeyForge TKL,,False,False
+nl_summary,q036,row_comparison,summary_information_loss,"Among sources in Cindral with fewer than 53 plants, which has the highest share of generation?",Geothermal,,False,False
+nl_summary,q037,row_comparison,summary_information_loss,"Among sources in Azuria with fewer than 36 plants, which has the highest share of generation?",Geothermal,,False,False
+nl_summary,q038,row_comparison,summary_information_loss,"Among sources in Borveth with fewer than 48 plants, which has the highest share of generation?",Wind,,False,False
+nl_summary,q039,row_comparison,summary_information_loss,"Among sources in Dorvia with fewer than 37 plants, which has the highest share of generation?",Solar,,False,False
+nl_summary,q042,row_comparison,summary_information_loss,"Among the Laptops sold by Orion Gadget House priced below 1815 USD, which has the highest rating?",Aurora 14,,False,False
+nl_summary,q061,mixed,summary_information_loss,What is the price in USD of the Clarity UHD sold by the vendor headquartered in Karlow?,635,,False,False
+nl_summary,q062,mixed,summary_information_loss,What is the price in USD of the Orbit Mini sold by the vendor headquartered in Karlow?,255,,False,False
+nl_summary,q063,mixed,gold_table_not_retrieved,What is the price in USD of the Zenith Pro sold by the vendor headquartered in Selvane?,1985,,False,False
+nl_summary,q064,mixed,gold_table_not_retrieved,What is the price in USD of the Orbit Mini sold by the vendor headquartered in Selvane?,890,,False,False
+nl_summary,q065,mixed,gold_table_not_retrieved,What is the price in USD of the SilentKeys Pro sold by the vendor headquartered in Tredmont?,90,,False,False
+nl_summary,q067,mixed,summary_information_loss,What is the price in USD of the KeyForge Full sold by the vendor headquartered in Ulvira?,120,,False,False
+nl_summary,q068,mixed,gold_table_not_retrieved,What is the price in USD of the Aurora 14 sold by the vendor headquartered in Ulvira?,970,,False,False
+nl_summary,q069,mixed,summary_information_loss,"In the network led by Dr. Nusrat Karim, how many beds does Hilltop Clinic have?",65,,False,False
+nl_summary,q070,mixed,summary_information_loss,"In the network led by Dr. Nusrat Karim, how many sessions were held for Dermatology?",1293,,False,False
+nl_summary,q071,mixed,summary_information_loss,"In the network led by Dr. Tanvir Alam, how many beds does Riverside Clinic have?",69,,False,False
+nl_summary,q074,mixed,summary_information_loss,"At the university whose graduate dean is Dr. Farhan Iqbal, how many faculty members does the Computer Science program have?",27,,False,False
+nl_summary,q075,mixed,summary_information_loss,What is the stock level of the Vista 27 at the vendor headquartered in Karlow?,163,,False,False
+nl_summary,q090,multi_table,gold_table_not_retrieved,"Considering both catalog tables of Pixelware Supply, which category contains the single most expensive product: Keyboards or Laptops?",Laptops,,False,False
+separate_index,q068,mixed,gold_table_not_retrieved,What is the price in USD of the Aurora 14 sold by the vendor headquartered in Ulvira?,970,,False,False

@@ -1,0 +1,6 @@
+method,retrieval_mean_ms,retrieval_p50_ms,retrieval_p95_ms,total_mean_ms,total_p50_ms,total_p95_ms
+raw_text,1.07,1.02,1.42,1.13,1.09,1.52
+row_serial,1.06,1.03,1.20,1.13,1.11,1.26
+markdown,1.05,1.00,1.42,1.13,1.06,1.56
+nl_summary,0.98,0.97,1.10,1.06,1.06,1.18
+separate_index,1.03,1.00,1.21,1.10,1.07,1.31

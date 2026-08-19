@@ -1,0 +1,19 @@
+table_id,doc_id,caption,n_rows,n_cols,key_col
+doc_energy_01_t1,doc_energy_01,Installed renewable capacity in Azuria by source,4,4,Source
+doc_energy_02_t1,doc_energy_02,Installed renewable capacity in Borveth by source,4,4,Source
+doc_energy_03_t1,doc_energy_03,Installed renewable capacity in Cindral by source,4,4,Source
+doc_energy_04_t1,doc_energy_04,Installed renewable capacity in Dorvia by source,4,4,Source
+doc_products_01_t1,doc_products_01,Monitors sold by NovaTech Traders,5,4,Product
+doc_products_01_t2,doc_products_01,Tablets sold by NovaTech Traders,5,4,Product
+doc_products_02_t1,doc_products_02,Laptops sold by Orion Gadget House,5,4,Product
+doc_products_02_t2,doc_products_02,Tablets sold by Orion Gadget House,5,4,Product
+doc_products_03_t1,doc_products_03,Keyboards sold by Pixelware Supply,5,4,Product
+doc_products_03_t2,doc_products_03,Laptops sold by Pixelware Supply,5,4,Product
+doc_products_04_t1,doc_products_04,Keyboards sold by Quantum Bazaar,5,4,Product
+doc_products_04_t2,doc_products_04,Laptops sold by Quantum Bazaar,5,4,Product
+doc_university_01_t1,doc_university_01,Graduate enrollment at Riverdale Institute of Technology by program,4,4,Program
+doc_university_02_t1,doc_university_02,Graduate enrollment at Lakeshore University by program,4,4,Program
+doc_health_01_t1,doc_health_01,Clinic utilization within Greenfield Health Network,4,4,Clinic
+doc_health_01_t2,doc_health_01,Specialist services offered by Greenfield Health Network,4,4,Service
+doc_health_02_t1,doc_health_02,Clinic utilization within Harborview Care Group,4,4,Clinic
+doc_health_02_t2,doc_health_02,Specialist services offered by Harborview Care Group,4,4,Service

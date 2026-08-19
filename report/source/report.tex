@@ -1,0 +1,347 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{balance}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{RAG over Mixed Text and Tables: A Controlled Comparison of Five Table
+Representation Strategies\\
+{\large CSE505 Database Systems --- Term Project 12, Summer 2026}}
+
+\author{\IEEEauthorblockN{[Student Name 1]}
+\IEEEauthorblockA{ID: [Student ID 1]\\East West University}
+\and
+\IEEEauthorblockN{[Student Name 2]}
+\IEEEauthorblockA{ID: [Student ID 2]\\East West University}
+\and
+\IEEEauthorblockN{[Student Name 3]}
+\IEEEauthorblockA{ID: [Student ID 3]\\East West University}}
+
+\maketitle
+
+\begin{abstract}
+Documents in practical retrieval-augmented generation (RAG) deployments mix
+prose with tables, yet vector indexes store flat text chunks, forcing a
+physical-design decision: how should tables be represented and indexed?
+We conduct a controlled comparison of five strategies---raw extracted text,
+row-by-row serialization, Markdown tables, natural-language summaries, and
+separate prose/table indexes with balanced quota fusion---on a reproducible
+synthetic benchmark of 12 mixed documents and 90 questions spanning six
+categories (prose-only, single-cell lookup, row comparison, aggregation,
+mixed evidence, and multi-table). Holding documents, questions, embedder,
+retrieval depth, reader, and evaluation fixed, we measure evidence
+Recall@K, table-retrieval accuracy, answer correctness, citation
+correctness, latency, and storage. Separate indexing with quota fusion is
+the most reliable configuration (0.989 answer correctness at $K{=}5$ vs.\
+0.878 for whole-table chunking and 0.678 for summaries; exact paired sign
+tests $p<0.05$), while surface format (raw vs.\ Markdown) has no measurable
+effect. Row serialization maximizes single-index recall at 2.1$\times$
+storage but introduces partial-row aggregation errors, and lossy summaries
+hit an information ceiling that deeper retrieval cannot repair. We conclude
+that \emph{where} tables live in the index matters far more than \emph{how}
+they are formatted.
+Source code: \url{https://github.com/YOUR-USERNAME/cse505-project12-rag-mixed-tables}
+\end{abstract}
+
+\section{Introduction and Motivation}
+Retrieval-augmented generation grounds language-model answers in retrieved
+evidence~\cite{lewis2020rag,gao2023ragsurvey}. Production corpora---annual
+reports, catalogs, policy documents---interleave prose with tables, but the
+standard RAG pipeline embeds \emph{text} chunks into a vector index
+\cite{karpukhin2020dpr,johnson2021faiss}. A table must therefore be
+converted into text before indexing, and the choice of conversion is a
+database physical-design decision in the classical sense: the logical
+content is identical, but the index organization changes retrieval behavior,
+storage, and ultimately answer quality.
+
+Intuitions conflict. Flattening a table into one chunk preserves all cells
+but yields a token soup that may match queries poorly; serializing each row
+creates lexically crisp units but fragments the table; summaries are fluent
+but lossy; and separate indexes for prose and tables raise the question of
+how to merge results. Prior table-QA work focuses on specialized encoders
+\cite{herzig2020tapas,yin2020tabert} or benchmarks
+\cite{pasupat2015wtq,chen2020hybridqa,zhu2021tatqa,chen2021ottqa}; the
+representation-versus-index-organization question for standard dense RAG
+pipelines is comparatively underexplored. This project isolates that
+question experimentally.
+
+\section{Related Work}
+\textbf{RAG and dense retrieval.} Lewis et al.~\cite{lewis2020rag}
+introduced RAG for knowledge-intensive tasks over a dense passage index
+built with DPR~\cite{karpukhin2020dpr}; Gao et al.~\cite{gao2023ragsurvey}
+survey the modern design space, including chunking and indexing choices.
+Classical sparse retrieval (BM25)~\cite{robertson2009bm25} and latent
+semantic analysis~\cite{deerwester1990lsa} remain strong text-matching
+baselines; our embedder is an LSA model, which keeps the study fully
+offline and deterministic.
+
+\textbf{Table understanding and hybrid QA.} TaPas~\cite{herzig2020tapas}
+and TaBERT~\cite{yin2020tabert} pretrain transformers jointly over text and
+tables; WikiTableQuestions~\cite{pasupat2015wtq} established compositional
+table QA. HybridQA~\cite{chen2020hybridqa}, OTT-QA~\cite{chen2021ottqa},
+and TAT-QA~\cite{zhu2021tatqa} require reasoning over tables \emph{and}
+surrounding text, mirroring our mixed-evidence and multi-table categories,
+but they evaluate end-to-end models rather than isolating the indexing
+decision.
+
+\textbf{Vector data management.} FAISS~\cite{johnson2021faiss} provides the
+exact inner-product index used here; HNSW~\cite{malkov2020hnsw},
+Milvus~\cite{wang2021milvus}, and pgvector~\cite{pgvector} represent the
+approximate/relational ends of the vector-database spectrum. Our
+metadata layer (chunk provenance beside each vector) plays the role of the
+relational side of such systems.
+
+\section{Research Question and Problem Formulation}
+\emph{How do different representations of tables affect evidence Recall@K,
+table-retrieval accuracy, answer correctness, citation correctness,
+latency, and storage cost in RAG over documents containing both prose and
+tables?}
+
+Formally, each document $d$ is a sequence of blocks
+$b_1,\dots,b_n$, each prose or a table. A representation strategy $R$ maps
+$d$ to chunks $c_i$ with provenance $\mathrm{src}(c_i)\subseteq\{b_j\}$.
+Chunks are embedded by a fixed encoder $E$ into a vector index; a query $q$
+retrieves top-$K$ chunks, and a fixed reader produces an answer and cited
+chunks. Gold labels specify the answer, the evidence blocks
+$G_q$, and the relevant tables. Only $R$ varies across conditions.
+
+\section{Dataset and Preprocessing}
+We construct a fully synthetic, deterministically generated corpus
+(seed 505): 12 documents across four domains (energy reports, product
+catalogs, university enrollment, health networks) containing 34 prose
+paragraphs, 18 tables (6 documents contain two tables), and 80 table rows
+with captions, headers, and typed cells. All entities are fictional, which
+eliminates licensing concerns and---critically---lets every gold answer be
+\emph{computed} from the source tables rather than annotated. The benchmark
+has 90 questions, 15 per category: prose-only, single-cell lookup, row
+comparison (about half with a numeric filter), aggregation (sum/average),
+mixed prose$+$table evidence (the document entity is identifiable only from
+prose, the value only from a table), and multi-table (comparisons of
+per-table aggregates). Each question records a gold answer, gold evidence
+block ids, relevant table ids, and a machine-readable logical form.
+Regenerating the dataset reproduces it bit-for-bit on any machine.
+
+\section{Methodology}
+\textbf{Representations (experimental variable).} Prose is always chunked
+one-paragraph-per-chunk; tables are converted by: (A)~\emph{raw text}: one
+chunk with caption, header line, and pipe-separated rows;
+(B)~\emph{row serialization}: one sentence-style chunk per row
+(``Row of table $\langle$caption$\rangle$. Product: X. Price\_USD: 100.
+$\dots$'');
+(C)~\emph{Markdown}: one GitHub-style table chunk;
+(D)~\emph{NL summary}: one deterministic, template-generated summary
+listing the entities and, per numeric column, min/max (with entity),
+average, and total---an intentionally lossy bottleneck that mimics
+LLM-generated table summaries while remaining reproducible offline;
+(E)~\emph{separate indexes}: prose and Markdown-table chunks live in two
+FAISS indexes, merged by \emph{balanced quota fusion}: $\lceil K/2\rceil$
+slots for prose and $\lfloor K/2\rfloor$ for tables ($K{=}1$ takes the best
+overall). We note that merging two indexes by raw score alone is provably
+identical to a single joint index under a shared encoder; the quota is what
+makes E a distinct strategy.
+
+\textbf{Controlled components.} The embedder is TF--IDF (1--2\,grams) with
+truncated SVD to 167 dimensions~\cite{deerwester1990lsa}, implemented in
+scikit-learn~\cite{pedregosa2011sklearn} and fitted \emph{once} on the
+union of all methods' chunk texts, so every condition is encoded by the
+identical model. Vectors are $\ell_2$-normalized and searched exactly with
+FAISS \texttt{IndexFlatIP}~\cite{johnson2021faiss}; a JSON metadata layer
+stores chunk provenance. The reader is deterministic and extractive: it
+parses \emph{only the retrieved chunk text} back into records or summary
+facts and executes the question's logical form (an oracle question parser),
+returning an answer and the chunks it used as citations. This removes
+generation-model variance so that differences are attributable to
+representation and retrieval; an LLM reader can be enabled by
+configuration but is not used for any reported number.
+
+\section{Experimental Setup}
+All 5 methods $\times$ 90 questions are run at $K\in\{1,3,5,10\}$
+(1{,}800 runs); $K{=}5$ is the headline setting. Metrics: strict
+\emph{evidence Recall@K} (1 iff every gold block is covered by the top-$K$
+chunks' provenance); \emph{table-retrieval accuracy} (gold tables covered,
+table-dependent questions only); \emph{answer correctness} (numeric with
+relative tolerance $10^{-6}$, else case-insensitive match; no answer counts
+as wrong); \emph{citation correctness} (answered and all gold blocks
+covered by cited chunks); per-question retrieval and end-to-end
+\emph{latency} (mean/p50/p95); and \emph{storage} (index bytes, metadata
+bytes, chunk counts) measured from the persisted index files. The pipeline
+is implemented in Python with NumPy~\cite{harris2020numpy} and
+SciPy~\cite{virtanen2020scipy} (exact sign tests); figures use
+Matplotlib~\cite{hunter2007matplotlib}. Experiments
+ran on a commodity Linux container (Python 3.12, CPU only); the pipeline
+completes in under one minute, and 25 unit tests cover parsing,
+representations, retrieval, the reader, and every metric.
+
+\section{Results and Analysis}
+
+\begin{table}[t]
+\caption{Headline results at $K{=}5$ (90 questions per cell). R@5 =
+strict evidence Recall@5; TabAcc = table-retrieval accuracy; Ans = answer
+correctness; Cit = citation correctness; Lat = mean end-to-end ms/question;
+Store = index$+$metadata bytes.}
+\label{tab:main}
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Method & R@5 & TabAcc & Ans & Cit & Lat & Store\\
+\midrule
+Raw text & 0.878 & 0.853 & 0.878 & 0.878 & 1.13 & 53.6\,KB\\
+Row serial. & 0.967 & 0.960 & 0.911 & 0.967 & 1.13 & 111.8\,KB\\
+Markdown & 0.878 & 0.853 & 0.878 & 0.878 & 1.13 & 54.5\,KB\\
+NL summary & 0.944 & 0.933 & 0.678 & 0.678 & 1.06 & 61.4\,KB\\
+Sep.\ index & \textbf{0.989} & \textbf{0.987} & \textbf{0.989} &
+\textbf{0.989} & 1.10 & 54.5\,KB\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Answer correctness by question category at $K{=}5$ (15 questions
+per cell).}
+\label{tab:cat}
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Method & Prose & Cell & Comp. & Aggr. & Mixed & Multi\\
+\midrule
+Raw text & 1.000 & 1.000 & 1.000 & 0.867 & 0.400 & 1.000\\
+Row serial. & 1.000 & 1.000 & 1.000 & 0.800 & 0.933 & 0.733\\
+Markdown & 1.000 & 1.000 & 1.000 & 0.867 & 0.400 & 1.000\\
+NL summary & 1.000 & 0.400 & 0.533 & 1.000 & 0.200 & 0.933\\
+Sep.\ index & 1.000 & 1.000 & 1.000 & 1.000 & 0.933 & 1.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_recall_at_k.png}
+\caption{Strict evidence Recall@K. Row serialization dominates among
+single-index methods; quota fusion (Sep.\ index) trades recall at $K{=}3$
+for near-perfect coverage at $K\geq5$.}
+\label{fig:recall}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_by_category.png}
+\caption{Answer correctness by question category at $K{=}5$. Mixed-evidence
+questions separate the methods; summaries invert the pattern on
+aggregation.}
+\label{fig:cat}
+\end{figure}
+
+\textbf{Index organization dominates formatting.} Raw text and Markdown are
+identical to three decimals on every metric
+(Tables~\ref{tab:main}--\ref{tab:cat}): under a lexical--semantic embedder,
+pipe characters versus Markdown syntax do not change what is retrieved.
+By contrast, moving the \emph{same} Markdown chunks into a separate index
+with quota fusion lifts answer correctness from 0.878 to 0.989. Exact
+paired sign tests on per-question answers at $K{=}5$ confirm the gap
+(vs.\ raw text and Markdown: 10 discordant pairs, all favoring the separate
+index, $p{=}0.002$; vs.\ row serialization: 8 vs.\ 1, $p{=}0.039$;
+vs.\ summaries: 28 vs.\ 0, $p{<}10^{-4}$).
+
+\textbf{Why whole-table chunks fail: prose crowds out tables.} All 11
+raw-text/Markdown errors are missed gold tables: for a query such as
+``average price across the Monitors listed by $\langle$vendor$\rangle$,''
+prose paragraphs \emph{about} prices at several vendors outrank the one
+table \emph{containing} the prices, so mixed-evidence accuracy collapses to
+0.400. Row serialization fixes this lexically (row sentences share the
+query's entity and column vocabulary; mixed $=0.933$), and quota fusion
+fixes it structurally by reserving table slots (mixed $=0.933$, all other
+categories perfect).
+
+\textbf{Representation--workload interaction.} Summaries are the worst
+overall (0.678) yet the \emph{best possible} on aggregation (1.000),
+because the deterministic summary carries precomputed totals and averages,
+while single-cell lookup falls to 0.400 (only extreme cells survive
+summarization). Row serialization shows the mirror-image weakness:
+aggregation and multi-table questions computed over partially retrieved
+rows yield confidently wrong values (0.800 / 0.733).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig6_ablation_topk.png}
+\caption{Ablation: retrieval depth $K$ versus answer correctness (left) and
+mean context size (right).}
+\label{fig:ablation}
+\end{figure}
+
+\textbf{Ablation: retrieval depth.} Figure~\ref{fig:ablation} varies
+$K\in\{1,3,5,10\}$. Three regimes emerge. Row serialization is
+depth-hungry: 0.356 at $K{=}1$ (a single row rarely suffices) rising to
+1.000 at $K{=}10$. Quota fusion is mildly \emph{harmful} at small budgets
+(recall 0.756 vs.\ 0.811 at $K{=}3$, since half the slots may be spent on
+the unneeded modality) but decisive at $K{=}5$. Summaries plateau at 0.700
+by $K{=}10$ despite near-perfect recall (0.989): the missing cells are not
+in the index at any depth---an information ceiling that additional
+retrieval cannot repair---while context size grows to $3{,}636$ characters,
+1.7--2.5$\times$ the other methods.
+
+\textbf{Efficiency.} With exact search over 52--114 vectors, retrieval
+latency is $\approx$1\,ms/question for every method (p95 $\leq$
+1.56\,ms); latency does not differentiate the methods at this scale.
+Storage does: row serialization indexes 114 chunks (111.8\,KB total,
+2.1$\times$ whole-table methods), summaries add 15\% metadata overhead,
+and the separate-index winner is storage-neutral (54.5\,KB).
+
+\section{Error Analysis}
+All 60 failing (method, question) pairs at $K{=}5$ were auto-categorized
+from run provenance (\texttt{error\_analysis.csv} in the repository);
+we verified representative cases manually.
+\emph{(i) Gold table not retrieved} (11$\times$ raw text, 11$\times$
+Markdown, 1$\times$ separate index): e.g., ``What is the price in USD of
+the Orbit Mini sold by the vendor headquartered in Karlow?'' retrieves the
+headquarters paragraphs of all four vendors but not the catalog table; the
+reader correctly abstains.
+\emph{(ii) Partial row coverage} (5$\times$ row serialization): for ``total
+installed renewable capacity in Azuria,'' three of four row chunks are
+retrieved and the reader returns the sum of three rows---a plausible,
+confidently wrong number, arguably worse than abstention.
+\emph{(iii) Summary information loss} (24$\times$): the queried cell or
+filtered comparison is unrecoverable from min/max/avg/total facts, so the
+reader abstains; this is a representation failure, not a retrieval failure
+(summary recall@5 is 0.944).
+The single separate-index error is a mixed-evidence case where the correct
+table narrowly misses the two table slots. Citation correctness tracks
+answer correctness closely for whole-table methods, but exceeds it for row
+serialization (0.967 vs.\ 0.911): retrieved rows make the citation right
+even when the computed aggregate is wrong.
+
+\section{Limitations}
+The corpus is small (12 documents, 90 questions) and synthetic; absolute
+scores are therefore optimistic, and the contribution is the controlled
+\emph{relative} comparison. The LSA embedder is lexical--semantic; neural
+encoders may rank table chunks differently, though the crowding-out
+mechanism is a property of joint indexing rather than of a specific
+encoder. The deterministic reader with an oracle question parser removes
+language-understanding and generation errors by design, so end-to-end LLM
+failure modes (hallucination, mis-citation) are out of scope; the reader
+backend is configurable for such follow-up. Questions are templated, and
+Method~D uses template summaries rather than LLM-written ones. Latency
+comparisons at 52--114 vectors do not stress approximate-index behavior.
+
+\section{Conclusion}
+In a controlled comparison of five table-indexing strategies for RAG over
+mixed text-and-table documents, index \emph{organization} mattered far more
+than surface \emph{format}: raw text and Markdown were indistinguishable,
+while separate prose/table indexes with balanced quota fusion achieved
+0.989 answer correctness at no storage or latency cost, and row
+serialization offered the best single-index recall at 2.1$\times$ storage
+with a characteristic partial-aggregation failure mode. Lossy summaries
+should be reserved for aggregate-heavy workloads, ideally alongside a
+lossless representation. For practitioners the recommendation is concrete:
+detect tables at ingestion, index them separately from prose (or per row),
+and guarantee them slots in the retrieval budget.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

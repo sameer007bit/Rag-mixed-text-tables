@@ -1,0 +1,6 @@
+method,prose,single_cell,row_comparison,aggregation,mixed,multi_table
+raw_text,1.000,1.000,1.000,0.867,0.400,1.000
+row_serial,1.000,1.000,1.000,0.800,0.933,0.733
+markdown,1.000,1.000,1.000,0.867,0.400,1.000
+nl_summary,1.000,0.400,0.533,1.000,0.200,0.933
+separate_index,1.000,1.000,1.000,1.000,0.933,1.000

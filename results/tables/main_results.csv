@@ -1,0 +1,6 @@
+method,recall@5,table_acc@5,answer_correct,citation_correct,retrieval_mean_ms,total_mean_ms,n_chunks,total_storage_bytes
+raw_text,0.878,0.853,0.878,0.878,1.07,1.13,52,53614
+row_serial,0.967,0.960,0.911,0.967,1.06,1.13,114,111751
+markdown,0.878,0.853,0.878,0.878,1.05,1.13,52,54474
+nl_summary,0.944,0.933,0.678,0.678,0.98,1.06,52,61379
+separate_index,0.989,0.987,0.989,0.989,1.03,1.10,52,54519

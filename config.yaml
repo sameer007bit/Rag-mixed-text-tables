@@ -1,0 +1,27 @@
+# Central experiment configuration. All scripts read this file; nothing is
+# hard-coded in the pipeline.
+seed: 505
+
+data:
+  documents: data/raw/documents.json
+  questions: data/questions/questions.jsonl
+
+methods: [raw_text, row_serial, markdown, nl_summary, separate_index]
+
+embedding:
+  backend: lsa          # 'lsa' (offline, default) | 'sentence_transformers'
+  dim: 200
+
+index_dir: experiments/indexes
+
+retrieval:
+  main_k: 5             # headline results
+  ablation_ks: [1, 3, 5, 10]
+
+generation:
+  backend: deterministic  # 'deterministic' (offline) | 'llm' (needs API key)
+  # llm settings are read from the environment; see .env.example
+  llm_model_env: GENERATION_MODEL
+
+results_dir: results
+figures_dir: figures

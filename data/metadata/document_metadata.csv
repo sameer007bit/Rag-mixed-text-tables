@@ -1,0 +1,13 @@
+doc_id,domain,title,n_prose_blocks,n_tables,n_table_rows
+doc_energy_01,energy,Renewable Energy Profile: Azuria,3,1,4
+doc_energy_02,energy,Renewable Energy Profile: Borveth,3,1,4
+doc_energy_03,energy,Renewable Energy Profile: Cindral,3,1,4
+doc_energy_04,energy,Renewable Energy Profile: Dorvia,3,1,4
+doc_products_01,products,Product Catalog: NovaTech Traders,3,2,10
+doc_products_02,products,Product Catalog: Orion Gadget House,3,2,10
+doc_products_03,products,Product Catalog: Pixelware Supply,3,2,10
+doc_products_04,products,Product Catalog: Quantum Bazaar,3,2,10
+doc_university_01,university,Graduate Programs: Riverdale Institute of Technology,2,1,4
+doc_university_02,university,Graduate Programs: Lakeshore University,2,1,4
+doc_health_01,health,Annual Service Report: Greenfield Health Network,3,2,8
+doc_health_02,health,Annual Service Report: Harborview Care Group,3,2,8

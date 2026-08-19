@@ -1,0 +1,16 @@
+{
+  "n_documents": 12,
+  "n_prose_blocks": 34,
+  "n_tables": 18,
+  "n_table_rows": 80,
+  "n_questions": 90,
+  "questions_per_category": {
+    "prose": 15,
+    "single_cell": 15,
+    "row_comparison": 15,
+    "aggregation": 15,
+    "mixed": 15,
+    "multi_table": 15
+  },
+  "rng_seed": 505
+}

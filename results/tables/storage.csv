@@ -1,0 +1,6 @@
+method,n_chunks,index_bytes,metadata_bytes,total_bytes
+raw_text,52,34781,18833,53614
+row_serial,114,76197,35554,111751
+markdown,52,34781,19693,54474
+nl_summary,52,34781,26598,61379
+separate_index,52,34826,19693,54519

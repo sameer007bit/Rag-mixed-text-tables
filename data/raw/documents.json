@@ -1,0 +1,1022 @@
+[
+  {
+    "doc_id": "doc_energy_01",
+    "domain": "energy",
+    "title": "Renewable Energy Profile: Azuria",
+    "entity": "Azuria",
+    "blocks": [
+      {
+        "block_id": "doc_energy_01_p1",
+        "type": "prose",
+        "text": "The national renewable energy program of Azuria was established in 1999. The program is administered by the National Energy Office, which coordinates planning, licensing, and grid integration for all renewable generation projects in the country."
+      },
+      {
+        "block_id": "doc_energy_01_p2",
+        "type": "prose",
+        "text": "Azuria targets 50 percent renewable electricity by 2040. Officials describe the target as ambitious but achievable, provided that transmission upgrades keep pace with new generation capacity."
+      },
+      {
+        "block_id": "doc_energy_01_t1",
+        "type": "table",
+        "table_id": "doc_energy_01_t1",
+        "caption": "Installed renewable capacity in Azuria by source",
+        "key_col": "Source",
+        "headers": [
+          "Source",
+          "Capacity_MW",
+          "Share_Percent",
+          "Plants"
+        ],
+        "rows": [
+          [
+            "Hydro",
+            1700,
+            22.7,
+            36
+          ],
+          [
+            "Geothermal",
+            3500,
+            16.0,
+            28
+          ],
+          [
+            "Biomass",
+            3320,
+            18.0,
+            36
+          ],
+          [
+            "Wind",
+            3520,
+            29.7,
+            49
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_energy_01_p3",
+        "type": "prose",
+        "text": "The capacity figures above are compiled annually by the National Energy Office. Independent analysts note that reported plant counts include facilities that are commissioned but not yet synchronized to the national grid."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc_energy_02",
+    "domain": "energy",
+    "title": "Renewable Energy Profile: Borveth",
+    "entity": "Borveth",
+    "blocks": [
+      {
+        "block_id": "doc_energy_02_p1",
+        "type": "prose",
+        "text": "The national renewable energy program of Borveth was established in 2005. The program is administered by the Renewable Transition Board, which coordinates planning, licensing, and grid integration for all renewable generation projects in the country."
+      },
+      {
+        "block_id": "doc_energy_02_p2",
+        "type": "prose",
+        "text": "Borveth targets 60 percent renewable electricity by 2040. Officials describe the target as ambitious but achievable, provided that transmission upgrades keep pace with new generation capacity."
+      },
+      {
+        "block_id": "doc_energy_02_t1",
+        "type": "table",
+        "table_id": "doc_energy_02_t1",
+        "caption": "Installed renewable capacity in Borveth by source",
+        "key_col": "Source",
+        "headers": [
+          "Source",
+          "Capacity_MW",
+          "Share_Percent",
+          "Plants"
+        ],
+        "rows": [
+          [
+            "Wind",
+            1630,
+            8.3,
+            9
+          ],
+          [
+            "Solar",
+            2400,
+            31.5,
+            52
+          ],
+          [
+            "Biomass",
+            2890,
+            31.7,
+            48
+          ],
+          [
+            "Geothermal",
+            3990,
+            5.0,
+            21
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_energy_02_p3",
+        "type": "prose",
+        "text": "The capacity figures above are compiled annually by the Renewable Transition Board. Independent analysts note that reported plant counts include facilities that are commissioned but not yet synchronized to the national grid."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc_energy_03",
+    "domain": "energy",
+    "title": "Renewable Energy Profile: Cindral",
+    "entity": "Cindral",
+    "blocks": [
+      {
+        "block_id": "doc_energy_03_p1",
+        "type": "prose",
+        "text": "The national renewable energy program of Cindral was established in 2004. The program is administered by the Clean Power Authority, which coordinates planning, licensing, and grid integration for all renewable generation projects in the country."
+      },
+      {
+        "block_id": "doc_energy_03_p2",
+        "type": "prose",
+        "text": "Cindral targets 50 percent renewable electricity by 2035. Officials describe the target as ambitious but achievable, provided that transmission upgrades keep pace with new generation capacity."
+      },
+      {
+        "block_id": "doc_energy_03_t1",
+        "type": "table",
+        "table_id": "doc_energy_03_t1",
+        "caption": "Installed renewable capacity in Cindral by source",
+        "key_col": "Source",
+        "headers": [
+          "Source",
+          "Capacity_MW",
+          "Share_Percent",
+          "Plants"
+        ],
+        "rows": [
+          [
+            "Hydro",
+            2120,
+            30.0,
+            53
+          ],
+          [
+            "Wind",
+            3800,
+            24.5,
+            60
+          ],
+          [
+            "Geothermal",
+            2390,
+            17.9,
+            25
+          ],
+          [
+            "Solar",
+            1620,
+            3.3,
+            12
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_energy_03_p3",
+        "type": "prose",
+        "text": "The capacity figures above are compiled annually by the Clean Power Authority. Independent analysts note that reported plant counts include facilities that are commissioned but not yet synchronized to the national grid."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc_energy_04",
+    "domain": "energy",
+    "title": "Renewable Energy Profile: Dorvia",
+    "entity": "Dorvia",
+    "blocks": [
+      {
+        "block_id": "doc_energy_04_p1",
+        "type": "prose",
+        "text": "The national renewable energy program of Dorvia was established in 2014. The program is administered by the Energy Futures Commission, which coordinates planning, licensing, and grid integration for all renewable generation projects in the country."
+      },
+      {
+        "block_id": "doc_energy_04_p2",
+        "type": "prose",
+        "text": "Dorvia targets 50 percent renewable electricity by 2040. Officials describe the target as ambitious but achievable, provided that transmission upgrades keep pace with new generation capacity."
+      },
+      {
+        "block_id": "doc_energy_04_t1",
+        "type": "table",
+        "table_id": "doc_energy_04_t1",
+        "caption": "Installed renewable capacity in Dorvia by source",
+        "key_col": "Source",
+        "headers": [
+          "Source",
+          "Capacity_MW",
+          "Share_Percent",
+          "Plants"
+        ],
+        "rows": [
+          [
+            "Solar",
+            3470,
+            39.8,
+            23
+          ],
+          [
+            "Hydro",
+            2210,
+            33.5,
+            37
+          ],
+          [
+            "Biomass",
+            2780,
+            24.1,
+            35
+          ],
+          [
+            "Wind",
+            2490,
+            39.8,
+            42
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_energy_04_p3",
+        "type": "prose",
+        "text": "The capacity figures above are compiled annually by the Energy Futures Commission. Independent analysts note that reported plant counts include facilities that are commissioned but not yet synchronized to the national grid."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc_products_01",
+    "domain": "products",
+    "title": "Product Catalog: NovaTech Traders",
+    "entity": "NovaTech Traders",
+    "city": "Karlow",
+    "blocks": [
+      {
+        "block_id": "doc_products_01_p1",
+        "type": "prose",
+        "text": "NovaTech Traders was founded in 2010 and is headquartered in Karlow. The company operates an online storefront and two physical showrooms, and ships to customers nationwide."
+      },
+      {
+        "block_id": "doc_products_01_p2",
+        "type": "prose",
+        "text": "All products sold by NovaTech Traders carry a standard warranty of 24 months. The catalog below lists current retail prices, average customer ratings on a five-point scale, and units in stock."
+      },
+      {
+        "block_id": "doc_products_01_t1",
+        "type": "table",
+        "table_id": "doc_products_01_t1",
+        "caption": "Monitors sold by NovaTech Traders",
+        "key_col": "Product",
+        "headers": [
+          "Product",
+          "Price_USD",
+          "Rating",
+          "Stock"
+        ],
+        "rows": [
+          [
+            "Vista 24",
+            440,
+            4.2,
+            35
+          ],
+          [
+            "Vista 27",
+            785,
+            4.2,
+            163
+          ],
+          [
+            "Clarity QHD",
+            300,
+            4.5,
+            134
+          ],
+          [
+            "Clarity UHD",
+            635,
+            3.4,
+            228
+          ],
+          [
+            "Panorama 34",
+            380,
+            3.9,
+            207
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_products_01_t2",
+        "type": "table",
+        "table_id": "doc_products_01_t2",
+        "caption": "Tablets sold by NovaTech Traders",
+        "key_col": "Product",
+        "headers": [
+          "Product",
+          "Price_USD",
+          "Rating",
+          "Stock"
+        ],
+        "rows": [
+          [
+            "Slate S8",
+            225,
+            3.8,
+            185
+          ],
+          [
+            "Slate S9",
+            835,
+            3.5,
+            124
+          ],
+          [
+            "Nimbus A",
+            465,
+            3.6,
+            139
+          ],
+          [
+            "Nimbus B",
+            700,
+            3.7,
+            28
+          ],
+          [
+            "Orbit Mini",
+            255,
+            4.8,
+            185
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_products_01_p3",
+        "type": "prose",
+        "text": "Prices at NovaTech Traders are updated weekly and include applicable taxes. Ratings are averaged over verified purchases from the previous twelve months."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc_products_02",
+    "domain": "products",
+    "title": "Product Catalog: Orion Gadget House",
+    "entity": "Orion Gadget House",
+    "city": "Selvane",
+    "blocks": [
+      {
+        "block_id": "doc_products_02_p1",
+        "type": "prose",
+        "text": "Orion Gadget House was founded in 2014 and is headquartered in Selvane. The company operates an online storefront and two physical showrooms, and ships to customers nationwide."
+      },
+      {
+        "block_id": "doc_products_02_p2",
+        "type": "prose",
+        "text": "All products sold by Orion Gadget House carry a standard warranty of 24 months. The catalog below lists current retail prices, average customer ratings on a five-point scale, and units in stock."
+      },
+      {
+        "block_id": "doc_products_02_t1",
+        "type": "table",
+        "table_id": "doc_products_02_t1",
+        "caption": "Laptops sold by Orion Gadget House",
+        "key_col": "Product",
+        "headers": [
+          "Product",
+          "Price_USD",
+          "Rating",
+          "Stock"
+        ],
+        "rows": [
+          [
+            "Falcon X1",
+            1445,
+            3.4,
+            209
+          ],
+          [
+            "Falcon X2",
+            1875,
+            4.2,
+            20
+          ],
+          [
+            "Aurora 14",
+            1730,
+            4.7,
+            2
+          ],
+          [
+            "Aurora 15",
+            1815,
+            4.2,
+            164
+          ],
+          [
+            "Zenith Pro",
+            1985,
+            4.0,
+            187
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_products_02_t2",
+        "type": "table",
+        "table_id": "doc_products_02_t2",
+        "caption": "Tablets sold by Orion Gadget House",
+        "key_col": "Product",
+        "headers": [
+          "Product",
+          "Price_USD",
+          "Rating",
+          "Stock"
+        ],
+        "rows": [
+          [
+            "Slate S8",
+            760,
+            3.7,
+            30
+          ],
+          [
+            "Slate S9",
+            435,
+            3.6,
+            99
+          ],
+          [
+            "Nimbus A",
+            895,
+            4.7,
+            37
+          ],
+          [
+            "Nimbus B",
+            510,
+            4.4,
+            46
+          ],
+          [
+            "Orbit Mini",
+            890,
+            4.0,
+            46
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_products_02_p3",
+        "type": "prose",
+        "text": "Prices at Orion Gadget House are updated weekly and include applicable taxes. Ratings are averaged over verified purchases from the previous twelve months."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc_products_03",
+    "domain": "products",
+    "title": "Product Catalog: Pixelware Supply",
+    "entity": "Pixelware Supply",
+    "city": "Tredmont",
+    "blocks": [
+      {
+        "block_id": "doc_products_03_p1",
+        "type": "prose",
+        "text": "Pixelware Supply was founded in 1998 and is headquartered in Tredmont. The company operates an online storefront and two physical showrooms, and ships to customers nationwide."
+      },
+      {
+        "block_id": "doc_products_03_p2",
+        "type": "prose",
+        "text": "All products sold by Pixelware Supply carry a standard warranty of 12 months. The catalog below lists current retail prices, average customer ratings on a five-point scale, and units in stock."
+      },
+      {
+        "block_id": "doc_products_03_t1",
+        "type": "table",
+        "table_id": "doc_products_03_t1",
+        "caption": "Keyboards sold by Pixelware Supply",
+        "key_col": "Product",
+        "headers": [
+          "Product",
+          "Price_USD",
+          "Rating",
+          "Stock"
+        ],
+        "rows": [
+          [
+            "TypeMaster 60",
+            90,
+            4.6,
+            240
+          ],
+          [
+            "TypeMaster 80",
+            205,
+            4.0,
+            225
+          ],
+          [
+            "KeyForge TKL",
+            130,
+            3.9,
+            136
+          ],
+          [
+            "KeyForge Full",
+            60,
+            4.9,
+            25
+          ],
+          [
+            "SilentKeys Pro",
+            90,
+            4.5,
+            235
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_products_03_t2",
+        "type": "table",
+        "table_id": "doc_products_03_t2",
+        "caption": "Laptops sold by Pixelware Supply",
+        "key_col": "Product",
+        "headers": [
+          "Product",
+          "Price_USD",
+          "Rating",
+          "Stock"
+        ],
+        "rows": [
+          [
+            "Falcon X1",
+            1215,
+            4.5,
+            196
+          ],
+          [
+            "Falcon X2",
+            1445,
+            3.6,
+            104
+          ],
+          [
+            "Aurora 14",
+            860,
+            3.9,
+            6
+          ],
+          [
+            "Aurora 15",
+            920,
+            3.4,
+            61
+          ],
+          [
+            "Zenith Pro",
+            830,
+            4.5,
+            238
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_products_03_p3",
+        "type": "prose",
+        "text": "Prices at Pixelware Supply are updated weekly and include applicable taxes. Ratings are averaged over verified purchases from the previous twelve months."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc_products_04",
+    "domain": "products",
+    "title": "Product Catalog: Quantum Bazaar",
+    "entity": "Quantum Bazaar",
+    "city": "Ulvira",
+    "blocks": [
+      {
+        "block_id": "doc_products_04_p1",
+        "type": "prose",
+        "text": "Quantum Bazaar was founded in 2004 and is headquartered in Ulvira. The company operates an online storefront and two physical showrooms, and ships to customers nationwide."
+      },
+      {
+        "block_id": "doc_products_04_p2",
+        "type": "prose",
+        "text": "All products sold by Quantum Bazaar carry a standard warranty of 18 months. The catalog below lists current retail prices, average customer ratings on a five-point scale, and units in stock."
+      },
+      {
+        "block_id": "doc_products_04_t1",
+        "type": "table",
+        "table_id": "doc_products_04_t1",
+        "caption": "Keyboards sold by Quantum Bazaar",
+        "key_col": "Product",
+        "headers": [
+          "Product",
+          "Price_USD",
+          "Rating",
+          "Stock"
+        ],
+        "rows": [
+          [
+            "TypeMaster 60",
+            115,
+            3.8,
+            136
+          ],
+          [
+            "TypeMaster 80",
+            125,
+            3.6,
+            146
+          ],
+          [
+            "KeyForge TKL",
+            70,
+            4.8,
+            131
+          ],
+          [
+            "KeyForge Full",
+            120,
+            3.8,
+            153
+          ],
+          [
+            "SilentKeys Pro",
+            60,
+            4.7,
+            17
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_products_04_t2",
+        "type": "table",
+        "table_id": "doc_products_04_t2",
+        "caption": "Laptops sold by Quantum Bazaar",
+        "key_col": "Product",
+        "headers": [
+          "Product",
+          "Price_USD",
+          "Rating",
+          "Stock"
+        ],
+        "rows": [
+          [
+            "Falcon X1",
+            625,
+            3.7,
+            99
+          ],
+          [
+            "Falcon X2",
+            2000,
+            4.0,
+            248
+          ],
+          [
+            "Aurora 14",
+            970,
+            4.2,
+            247
+          ],
+          [
+            "Aurora 15",
+            1880,
+            4.2,
+            156
+          ],
+          [
+            "Zenith Pro",
+            1420,
+            4.4,
+            87
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_products_04_p3",
+        "type": "prose",
+        "text": "Prices at Quantum Bazaar are updated weekly and include applicable taxes. Ratings are averaged over verified purchases from the previous twelve months."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc_university_01",
+    "domain": "university",
+    "title": "Graduate Programs: Riverdale Institute of Technology",
+    "entity": "Riverdale Institute of Technology",
+    "blocks": [
+      {
+        "block_id": "doc_university_01_p1",
+        "type": "prose",
+        "text": "Riverdale Institute of Technology was established in 1961 and received national accreditation in 1967. The current dean of the graduate school is Dr. Amira Chowdhury."
+      },
+      {
+        "block_id": "doc_university_01_t1",
+        "type": "table",
+        "table_id": "doc_university_01_t1",
+        "caption": "Graduate enrollment at Riverdale Institute of Technology by program",
+        "key_col": "Program",
+        "headers": [
+          "Program",
+          "Enrolled",
+          "Faculty",
+          "CGPA_Avg"
+        ],
+        "rows": [
+          [
+            "Business Administration",
+            409,
+            13,
+            3.62
+          ],
+          [
+            "Civil Engineering",
+            596,
+            39,
+            3.55
+          ],
+          [
+            "Computer Science",
+            353,
+            24,
+            3.15
+          ],
+          [
+            "Electrical Engineering",
+            385,
+            12,
+            3.72
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_university_01_p2",
+        "type": "prose",
+        "text": "Enrollment figures at Riverdale Institute of Technology are reported at the start of each academic year and exclude students on approved leave. Faculty counts include full-time academic staff only."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc_university_02",
+    "domain": "university",
+    "title": "Graduate Programs: Lakeshore University",
+    "entity": "Lakeshore University",
+    "blocks": [
+      {
+        "block_id": "doc_university_02_p1",
+        "type": "prose",
+        "text": "Lakeshore University was established in 1960 and received national accreditation in 1975. The current dean of the graduate school is Dr. Farhan Iqbal."
+      },
+      {
+        "block_id": "doc_university_02_t1",
+        "type": "table",
+        "table_id": "doc_university_02_t1",
+        "caption": "Graduate enrollment at Lakeshore University by program",
+        "key_col": "Program",
+        "headers": [
+          "Program",
+          "Enrolled",
+          "Faculty",
+          "CGPA_Avg"
+        ],
+        "rows": [
+          [
+            "Civil Engineering",
+            749,
+            39,
+            3.38
+          ],
+          [
+            "Electrical Engineering",
+            876,
+            44,
+            3.61
+          ],
+          [
+            "Computer Science",
+            297,
+            27,
+            3.67
+          ],
+          [
+            "Applied Mathematics",
+            476,
+            23,
+            2.8
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_university_02_p2",
+        "type": "prose",
+        "text": "Enrollment figures at Lakeshore University are reported at the start of each academic year and exclude students on approved leave. Faculty counts include full-time academic staff only."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc_health_01",
+    "domain": "health",
+    "title": "Annual Service Report: Greenfield Health Network",
+    "entity": "Greenfield Health Network",
+    "blocks": [
+      {
+        "block_id": "doc_health_01_p1",
+        "type": "prose",
+        "text": "Greenfield Health Network was founded in 2008 and is led by medical director Dr. Nusrat Karim. The network operates outpatient clinics across the metropolitan region."
+      },
+      {
+        "block_id": "doc_health_01_t1",
+        "type": "table",
+        "table_id": "doc_health_01_t1",
+        "caption": "Clinic utilization within Greenfield Health Network",
+        "key_col": "Clinic",
+        "headers": [
+          "Clinic",
+          "Patients",
+          "Beds",
+          "Occupancy_Percent"
+        ],
+        "rows": [
+          [
+            "Hilltop Clinic",
+            7004,
+            65,
+            46.2
+          ],
+          [
+            "Northside Clinic",
+            2223,
+            42,
+            66.3
+          ],
+          [
+            "Riverside Clinic",
+            8987,
+            78,
+            49.9
+          ],
+          [
+            "Lakeview Clinic",
+            6453,
+            57,
+            78.2
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_health_01_p2",
+        "type": "prose",
+        "text": "Alongside inpatient capacity, Greenfield Health Network offers specialist outpatient services. Session counts below cover the most recent reporting year, and fees are listed per consultation."
+      },
+      {
+        "block_id": "doc_health_01_t2",
+        "type": "table",
+        "table_id": "doc_health_01_t2",
+        "caption": "Specialist services offered by Greenfield Health Network",
+        "key_col": "Service",
+        "headers": [
+          "Service",
+          "Sessions",
+          "Fee_USD",
+          "Satisfaction"
+        ],
+        "rows": [
+          [
+            "Dermatology",
+            1293,
+            60,
+            4.1
+          ],
+          [
+            "Radiology",
+            4129,
+            65,
+            4.3
+          ],
+          [
+            "Cardiology",
+            328,
+            35,
+            4.9
+          ],
+          [
+            "Pediatrics",
+            1582,
+            40,
+            4.0
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_health_01_p3",
+        "type": "prose",
+        "text": "Occupancy at Greenfield Health Network is measured as the average share of staffed beds in use. Satisfaction scores are collected through anonymous surveys on a five-point scale."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc_health_02",
+    "domain": "health",
+    "title": "Annual Service Report: Harborview Care Group",
+    "entity": "Harborview Care Group",
+    "blocks": [
+      {
+        "block_id": "doc_health_02_p1",
+        "type": "prose",
+        "text": "Harborview Care Group was founded in 2006 and is led by medical director Dr. Tanvir Alam. The network operates outpatient clinics across the metropolitan region."
+      },
+      {
+        "block_id": "doc_health_02_t1",
+        "type": "table",
+        "table_id": "doc_health_02_t1",
+        "caption": "Clinic utilization within Harborview Care Group",
+        "key_col": "Clinic",
+        "headers": [
+          "Clinic",
+          "Patients",
+          "Beds",
+          "Occupancy_Percent"
+        ],
+        "rows": [
+          [
+            "Riverside Clinic",
+            5589,
+            69,
+            81.0
+          ],
+          [
+            "Northside Clinic",
+            8038,
+            69,
+            53.2
+          ],
+          [
+            "Central Clinic",
+            3822,
+            80,
+            89.0
+          ],
+          [
+            "Lakeview Clinic",
+            6710,
+            21,
+            54.5
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_health_02_p2",
+        "type": "prose",
+        "text": "Alongside inpatient capacity, Harborview Care Group offers specialist outpatient services. Session counts below cover the most recent reporting year, and fees are listed per consultation."
+      },
+      {
+        "block_id": "doc_health_02_t2",
+        "type": "table",
+        "table_id": "doc_health_02_t2",
+        "caption": "Specialist services offered by Harborview Care Group",
+        "key_col": "Service",
+        "headers": [
+          "Service",
+          "Sessions",
+          "Fee_USD",
+          "Satisfaction"
+        ],
+        "rows": [
+          [
+            "Radiology",
+            3149,
+            75,
+            4.1
+          ],
+          [
+            "Dermatology",
+            4014,
+            100,
+            4.4
+          ],
+          [
+            "Cardiology",
+            1351,
+            55,
+            4.6
+          ],
+          [
+            "Orthopedics",
+            1284,
+            30,
+            4.2
+          ]
+        ]
+      },
+      {
+        "block_id": "doc_health_02_p3",
+        "type": "prose",
+        "text": "Occupancy at Harborview Care Group is measured as the average share of staffed beds in use. Satisfaction scores are collected through anonymous surveys on a five-point scale."
+      }
+    ]
+  }
+]
