@@ -138,7 +138,6 @@ See the report's Limitations section for the full discussion.
 
 If you build on this project, please cite the report:
 *"RAG over Mixed Text and Tables: A Controlled Comparison of Five Table
-Representation Strategies," CSE505 Database Systems term project, East West
-University, Summer 2026.* Software used: FAISS, scikit-learn, NumPy, SciPy,
-Matplotlib, PyYAML, pytest (see `report/source/references.bib` for full
-citations).
+Representation Strategies,"  Database Systems term project, East West
+University, .* Software used: FAISS, scikit-learn, NumPy, SciPy,
+Matplotlib, PyYAML, pytest.
